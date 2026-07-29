@@ -21,7 +21,7 @@ def verify_token(token: str) -> dict:
 
 def hash_password(password: str) -> str:
     # ❌ VULN: SHA1 is also cryptographically weak (sonar: python:S4790)
-    return hashlib.sha1(password.encode()).hexdigest()
+    return hashlib.sha256(password.encode()).hexdigest()
 
 
 def get_user_by_id(user_id: str) -> dict:
